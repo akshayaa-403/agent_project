@@ -1,6 +1,5 @@
-import json
 import re
-import datetime          # <-- added
+import datetime
 import ollama
 from typing import List, Dict, Any
 from prompts import PLANNER_PROMPT
@@ -15,7 +14,10 @@ class AutonomousAgent:
 
     def plan_tasks(self, request: str) -> List[str]:
         prompt = PLANNER_PROMPT.format(request=request)
-        response = ollama.chat(model=self.model, messages=[{"role": "user", "content": prompt}])
+        response = ollama.chat(
+            model=self.model,
+            messages=[{"role": "user", "content": prompt}]
+        )
         plan_text = response['message']['content']
         try:
             plan = eval(plan_text) if plan_text.strip().startswith('[') else []
@@ -39,7 +41,9 @@ class AutonomousAgent:
         else:
             result = f"Executed: {task}"
         self.results.append({"task": task, "result": result})
-        self.conversation_history.append({"role": "assistant", "content": f"Executed: {task} -> {result}"})
+        self.conversation_history.append(
+            {"role": "assistant", "content": f"Executed: {task} -> {result}"}
+        )
         return result
 
     def reflect_and_improve(self) -> str:
@@ -51,7 +55,10 @@ Is the plan complete? If not, suggest an additional task to improve the final ou
 If it's complete, reply with 'COMPLETE'.
 Additional task (if any):
 """
-        response = ollama.chat(model=self.model, messages=[{"role": "user", "content": reflection_prompt}])
+        response = ollama.chat(
+            model=self.model,
+            messages=[{"role": "user", "content": reflection_prompt}]
+        )
         suggestion = response['message']['content'].strip()
         if suggestion.upper() != "COMPLETE" and suggestion:
             extra_result = self.execute_task(suggestion)
@@ -73,7 +80,10 @@ Execution summary:
 
 Document:
 """
-        response = ollama.chat(model=self.model, messages=[{"role": "user", "content": synthesis_prompt}])
+        response = ollama.chat(
+            model=self.model,
+            messages=[{"role": "user", "content": synthesis_prompt}]
+        )
         final_text = response['message']['content']
         filename = f"output_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.docx"
         filepath = generate_word_document(final_text, filename)
