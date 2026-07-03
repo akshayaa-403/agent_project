@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+python-docx
+ollama
+pydantic
+python-dotenv
