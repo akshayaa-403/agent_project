@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous AI Agent</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Autonomous AI Agent</h1>
+        <p>Enter a natural language request and the agent will plan, execute, and generate a Word document.</p>
+
+        <form id="agent-form">
+            <textarea id="request-input" rows="4" placeholder="e.g., Draft a project plan for a new mobile app launch."
+                required></textarea>
+            <button type="submit">Run Agent</button>
+        </form>
+
+        <div id="loading" style="display: none;">Processing... Please wait.</div>
+
+        <div id="results" style="display: none;">
+            <h2>Plan</h2>
+            <pre id="plan-display"></pre>
+
+            <h2>Results</h2>
+            <pre id="results-display"></pre>
+
+            <h2>Reflection</h2>
+            <p id="reflection-display"></p>
+
+            <h2>Document</h2>
+            <a id="download-link" href="#" target="_blank">Download Word Document</a>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

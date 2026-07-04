@@ -1,11 +1,14 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from agent import AutonomousAgent
 import uvicorn
 from pathlib import Path
 
 app = FastAPI(title="Autonomous Agent API")
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 class AgentRequest(BaseModel):
     request: str
@@ -38,7 +41,7 @@ async def download_file(filename: str):
 
 @app.get("/")
 async def root():
-    return {"message": "Autonomous Agent API. Use POST /agent with JSON { 'request': '...' }"}
+    return FileResponse("static/index.html")
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)

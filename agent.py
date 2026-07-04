@@ -70,7 +70,7 @@ Additional task (if any):
         for item in self.results:
             content_parts.append(f"Task: {item['task']}\nResult: {item['result']}")
         synthesis_prompt = f"""
-You are a professional report writer. Based on the following raw data, create a well‑structured business document (proposal, minutes, report, etc.).
+You are a professional report writer. Based on the following raw data, create a well-structured business document.
 Use appropriate headings, bullet points, and professional language.
 
 Request: {request}
